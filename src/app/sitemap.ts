@@ -1,7 +1,7 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
 
-const locales = ['en', 'pt', 'nl']
-const baseUrl = 'https://www.nadinezeverino.com'
+const locales = ['pt', 'en', 'nl'] as const;
+const baseUrl = 'https://www.nadinezeverino.com';
 
 const pages = [
   '',
@@ -10,26 +10,27 @@ const pages = [
   '/pratice-areas',
   '/legal-point',
   '/legal-point/ebook',
-]
+  '/privacy',
+  '/cookies',
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const sitemap: MetadataRoute.Sitemap = []
+  const lastModified = new Date();
 
-  pages.forEach((page) => {
-    locales.forEach((locale) => {
-      sitemap.push({
-        url: `${baseUrl}/${locale}${page}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: page === '' ? 1 : 0.8,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${baseUrl}/${l}${page}`])
-          ),
-        },
-      })
-    })
-  })
+  return pages.flatMap((page) => {
+    const languages = Object.fromEntries([
+      ...locales.map((l) => [l, `${baseUrl}/${l}${page}`]),
+      ['x-default', `${baseUrl}/pt${page}`],
+    ]);
 
-  return sitemap
+    return locales.map((locale) => ({
+      url: `${baseUrl}/${locale}${page}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: page === '' ? 1 : page.startsWith('/legal-point') ? 0.9 : 0.8,
+      alternates: {
+        languages,
+      },
+    }));
+  });
 }

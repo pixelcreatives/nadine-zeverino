@@ -19,20 +19,20 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
-  // Await params if necessary, though in current Next.js versions it might be synchronous or async depending on version.
-  // Accessing properties directly is safe here as per current patterns, but awaiting params is safer for future-proof if it becomes a promise.
   const { locale } = await params;
-
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
   return {
     metadataBase: new URL('https://www.nadinezeverino.com'),
-    title: t('title'),
+    title: {
+      default: t('title'),
+      template: '%s | Nadine Isabel Zeverino',
+    },
     description: t('description'),
     keywords: t('keywords'),
-    authors: [{ name: "Nadine Isabel Zeverino" }],
-    creator: "Nadine Isabel Zeverino",
-    publisher: "Nadine Isabel Zeverino - Advogada",
+    authors: [{ name: 'Nadine Isabel Zeverino' }],
+    creator: 'Nadine Isabel Zeverino',
+    publisher: 'Nadine Isabel Zeverino - Advogada',
     robots: {
       index: true,
       follow: true,
@@ -42,42 +42,11 @@ export async function generateMetadata({
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
-      }
-    },
-    alternates: {
-      canonical: `https://www.nadinezeverino.com/${locale}`,
-      languages: {
-        'pt': 'https://www.nadinezeverino.com/pt',
-        'en': 'https://www.nadinezeverino.com/en',
-        'nl': 'https://www.nadinezeverino.com/nl',
-      }
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `https://www.nadinezeverino.com/${locale}`,
-      siteName: "Nadine Isabel Zeverino - Advogada",
-      images: [
-        {
-          url: "https://www.nadinezeverino.com/media/og-nadine.jpg",
-          width: 1200,
-          height: 630,
-          alt: "Nadine Isabel Zeverino - Advogada em Portimão"
-        }
-      ],
-      locale: locale,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t('title'),
-      description: t('description'),
-      images: ["https://www.nadinezeverino.com/media/og-nadine.jpg"],
-      creator: "@nadinezeverino"
+      },
     },
     verification: {
-      google: "WT2TGT7aQDWuFjmPrNjUcLvRjBQMtjG70jVSRibvaps",
-    }
+      google: 'WT2TGT7aQDWuFjmPrNjUcLvRjBQMtjG70jVSRibvaps',
+    },
   };
 }
 
@@ -104,9 +73,6 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        <meta name="google-site-verification" content="WT2TGT7aQDWuFjmPrNjUcLvRjBQMtjG70jVSRibvaps" />
-      </head>
       <body className={`${inter.className} bg-white`}>
         <LocalBusinessSchema />
         <NextIntlClientProvider messages={messages}>

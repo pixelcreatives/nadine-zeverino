@@ -39,6 +39,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
         'pt': 'https://www.nadinezeverino.com/pt/legal-point',
         'en': 'https://www.nadinezeverino.com/en/legal-point',
         'nl': 'https://www.nadinezeverino.com/nl/legal-point',
+        'x-default': 'https://www.nadinezeverino.com/pt/legal-point',
       }
     },
     openGraph: {
@@ -70,10 +71,10 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default function LegalPointPage() {
+export default function LegalPointPage({ params: { locale } }: { params: { locale: string } }) {
   return (
     <div className="bg-black min-h-screen text-white selection:bg-[#C5A065] selection:text-black">
-      <LegalSchema />
+      <LegalSchema locale={locale} />
       <LeadMagnetPopup />
       <LegalNavbar />
       <div id="hero"><LegalHero /></div>

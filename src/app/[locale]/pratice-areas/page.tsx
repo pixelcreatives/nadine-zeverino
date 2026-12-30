@@ -23,9 +23,10 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        pt: `${siteUrl}/pt/practice-areas`,
-        en: `${siteUrl}/en/practice-areas`,
-        nl: `${siteUrl}/nl/practice-areas`,
+        pt: `${siteUrl}/pt/pratice-areas`,
+        en: `${siteUrl}/en/pratice-areas`,
+        nl: `${siteUrl}/nl/pratice-areas`,
+        'x-default': `${siteUrl}/pt/pratice-areas`,
       },
     },
     openGraph: {

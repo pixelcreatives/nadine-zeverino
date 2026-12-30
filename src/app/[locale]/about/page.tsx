@@ -12,7 +12,7 @@ export async function generateMetadata({
 
   const siteUrl = 'https://www.nadinezeverino.com';
   const locale = params.locale;
-  const canonicalUrl = `${siteUrl}/${locale}/sobre`;
+  const canonicalUrl = `${siteUrl}/${locale}/about`;
   const ogImage = `${siteUrl}/media/og-nadine.jpg`;
 
   return {
@@ -40,6 +40,7 @@ export async function generateMetadata({
         pt: `${siteUrl}/pt/about`,
         en: `${siteUrl}/en/about`,
         nl: `${siteUrl}/nl/about`,
+        'x-default': `${siteUrl}/pt/about`,
       },
     },
     openGraph: {
